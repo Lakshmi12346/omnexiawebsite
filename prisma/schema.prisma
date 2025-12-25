@@ -1,0 +1,79 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model JobOpening {
+  id           Int     @id @default(autoincrement())
+  title        String
+  positionType String
+  department   String
+  description  String
+  requirements String
+  location     String  @default("Remote")
+  isActive     Boolean @default(true)
+  createdDate  DateTime @default(now())
+}
+
+// Users for admin / HR access
+model User {
+  id          Int     @id @default(autoincrement())
+  username    String  @unique
+  password    String
+  isStaff     Boolean @default(false)
+  isSuperuser Boolean @default(false)
+  createdAt   DateTime @default(now())
+}
+
+model JobApplication {
+  id                Int      @id @default(autoincrement())
+  uniqueId          String   @unique
+  firstName         String
+  lastName          String
+  email             String
+  phone             String
+  education         String
+  institution       String
+  currentYear       String
+  major             String
+  linkedinUrl       String?
+  githubUrl         String?
+  portfolioUrl      String?
+  jobOpeningId      Int?
+  jobOpening        JobOpening? @relation(fields: [jobOpeningId], references: [id])
+  coverLetter       String
+  resume            String
+  skills            String?
+  status            String   @default("submitted")
+  appliedDate       DateTime @default(now())
+  certificateIssued Boolean  @default(false)
+  certificateIssueDate DateTime?
+  internshipDuration String?
+  performanceScore   Float?
+  skillsLearned      String?
+  projectsCompleted  String?
+}
+
+
+model ContactSubmission {
+  id               Int      @id @default(autoincrement())
+  fullName         String
+  email            String
+  phone            String?
+  company          String?
+  serviceInterested String
+  projectBudget    String
+  projectTimeline  String
+  projectDetails   String
+  createdAt        DateTime @default(now())
+}
+
+model ApplicationCounter {
+  id      Int    @id @default(autoincrement())
+  dateStr String @unique
+  counter Int    @default(0)
+}
