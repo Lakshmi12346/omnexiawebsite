@@ -17,7 +17,7 @@ app.use(session({
   secret: process.env.SESSION_SECRET || 'change-this-secret',
   resave: false,
   saveUninitialized: false,
-  cookie: { secure: false }
+  cookie: { secure: process.env.NODE_ENV === 'production', sameSite: 'lax' }
 }))
 
 app.use('/api', routes)
