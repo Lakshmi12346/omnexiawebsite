@@ -1,0 +1,37 @@
+.certificate-page-wrapper {
+  width: 100%;
+  overflow-x: hidden;
+  background-color: #f8f9fa;
+}
+.content-overlap-section {
+  position: relative;
+  z-index: 10;
+  margin-top: -100px;
+  padding-bottom: 80px;
+}
+.certificate-form-card {
+  background: white;
+  border-radius: 20px;
+  padding: 40px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+  max-width: 600px;
+  margin: 0 auto;
+}
+@media (max-width: 968px) {
+  .hero-content-container {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .hero-text-side {
+    margin-bottom: 2rem;
+  }
+
+  .hero-text-side p {
+    margin: 0 auto 2rem;
+  }
+
+  .hero-graphic-side {
+    display: none;
+  }
+}

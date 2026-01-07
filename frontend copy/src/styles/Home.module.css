@@ -1,0 +1,754 @@
+/* ===== RESET ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ===== HERO SECTION ===== */
+.hero {
+    position: relative;
+    height: 100vh;
+    overflow: hidden;
+    background: radial-gradient(circle at top, #0f172a, #020617 90%);
+}
+
+/* wave canvas wrapper */
+.hero canvas,
+.hero .waveBg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+}
+
+/* hero content */
+.hero .container {
+    position: relative;
+    z-index: 5;
+    max-width: 1100px;
+    margin: auto;
+    padding: 0 20px;
+}
+
+/* hero text */
+.hero h1 {
+    font-size: 3rem;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+.hero p {
+    color: rgba(255, 255, 255, 0.85);
+    line-height: 1.6;
+}
+
+/* ===== BUTTONS ===== */
+.btn {
+    display: inline-block;
+    padding: 14px 26px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    color: #ffffff;
+    text-decoration: none;
+    margin-top: 10px;
+    transition: all 0.3s ease;
+    background: transparent;
+}
+
+.btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.btnPrimary {
+    background: #ffffff;
+    color: #020617;
+    border: none;
+}
+
+.btnPrimary:hover {
+    background: #e5e7eb;
+}
+
+/* ===== COMMON SECTIONS ===== */
+section {
+    padding: 90px 0;
+}
+
+.container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 0 20px;
+}
+
+.sectionTitle {
+    color: #2563eb;
+    font-weight: 600;
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+}
+
+/* ===== SAAS FEATURES ===== */
+.saasFeatures {
+    background: #f8fafc;
+    text-align: center;
+}
+
+.featuresGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 25px;
+    margin-top: 40px;
+}
+
+.featureCard {
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 18px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+.featureIcon {
+    font-size: 2.5rem;
+    color: #2563eb;
+    margin-bottom: 15px;
+}
+
+/* ===== ABOUT ===== */
+.about {
+    background: #ffffff;
+}
+
+.aboutContent {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    margin-top: 40px;
+}
+
+.aboutImage {
+    background: #f1f5f9;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ===== STATS ===== */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 20px;
+    margin-top: 60px;
+}
+
+.statCard {
+    background: #020617;
+    color: #ffffff;
+    padding: 25px;
+    border-radius: 16px;
+    text-align: center;
+}
+
+.statNumber {
+    font-size: 2rem;
+    font-weight: bold;
+}
+
+/* ===== FOUNDER ===== */
+.founder {
+    background: #f8fafc;
+}
+
+.founderContent {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 40px;
+    margin-top: 40px;
+}
+
+.founderImage img {
+    width: 100%;
+    border-radius: 20px;
+}
+
+/* ===== TECH STACK ===== */
+.techStack {
+    background: #ffffff;
+    text-align: center;
+}
+
+.techGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 25px;
+    margin-top: 40px;
+}
+
+.techItem {
+    background: #f1f5f9;
+    padding: 20px;
+    border-radius: 14px;
+}
+
+.techIcon {
+    font-size: 2.5rem;
+    color: #2563eb;
+    margin-bottom: 10px;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+    .hero h1 {
+        font-size: 2.2rem;
+    }
+
+    .aboutContent,
+    .founderContent {
+        grid-template-columns: 1fr;
+    }
+}
+/* ================================
+   SAAS FEATURES SECTION
+================================ */
+
+.saasFeatures {
+    background: radial-gradient(
+            circle at top,
+            rgba(139, 92, 246, 0.15),
+            transparent 60%
+        ),
+        linear-gradient(180deg, #020617 0%, #02030f 100%);
+    padding: 110px 0;
+    color: #e5e7eb;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Container */
+.saasFeatures .container {
+    max-width: 1200px;
+    margin: auto;
+    text-align: center;
+}
+
+/* Section Title */
+.saasFeatures .sectionTitle {
+    color: #8b5cf6;
+    letter-spacing: 2px;
+    font-weight: 600;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+/* Headings */
+.saasFeatures h2 {
+    font-size: 2.4rem;
+    margin-bottom: 15px;
+    color: #f9fafb;
+}
+
+.saasFeatures p {
+    color: #9ca3af;
+    max-width: 700px;
+    margin: 0 auto 60px;
+    line-height: 1.7;
+}
+
+/* ================================
+   GRID
+================================ */
+
+.featuresGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 35px;
+}
+
+/* ================================
+   FEATURE CARD (IMAGE MATCH)
+================================ */
+
+.featureCard {
+    position: relative;
+    border-radius: 20px;
+    padding: 36px 30px;
+    background: linear-gradient(180deg, #020617, #02030f);
+    overflow: hidden;
+    transition: all 0.45s ease;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards;
+}
+
+/* Light neon outer edge */
+.featureCard::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 20px;
+    padding: 1.2px;
+    background: linear-gradient(135deg, #8b5cf6, #3b82f6);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0.9;
+}
+
+/* Dark inner contour */
+.featureCard::after {
+    content: "";
+    position: absolute;
+    inset: 2px;
+    border-radius: 18px;
+    background: linear-gradient(180deg, #020617, #02030f);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.03);
+    z-index: 0;
+}
+
+/* Ensure content stays above borders */
+.featureCard > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* Hover effect */
+.featureCard:hover {
+    transform: translateY(-10px) scale(1.03);
+    box-shadow: 0 0 40px rgba(139, 92, 246, 0.25),
+        0 0 80px rgba(59, 130, 246, 0.18);
+}
+
+/* ================================
+   ICON STYLE
+================================ */
+
+.featureIcon {
+    margin-bottom: 18px;
+}
+
+.featureIcon i {
+    font-size: 2.6rem;
+    color: #8b5cf6;
+    text-shadow: 0 0 20px rgba(139, 92, 246, 0.9),
+        0 0 40px rgba(139, 92, 246, 0.4);
+}
+
+/* ================================
+   CARD TEXT
+================================ */
+
+.featureCard h3 {
+    font-size: 1.35rem;
+    margin-bottom: 12px;
+    color: #f9fafb;
+}
+
+.featureCard p {
+    color: #9ca3af;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* ================================
+   ANIMATIONS
+================================ */
+
+.featureCard:nth-child(1) {
+    animation-delay: 0.1s;
+}
+.featureCard:nth-child(2) {
+    animation-delay: 0.2s;
+}
+.featureCard:nth-child(3) {
+    animation-delay: 0.3s;
+}
+.featureCard:nth-child(4) {
+    animation-delay: 0.4s;
+}
+.featureCard:nth-child(5) {
+    animation-delay: 0.5s;
+}
+.featureCard:nth-child(6) {
+    animation-delay: 0.6s;
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ================================
+   RESPONSIVE
+================================ */
+
+@media (max-width: 768px) {
+    .saasFeatures {
+        padding: 80px 20px;
+    }
+
+    .saasFeatures h2 {
+        font-size: 2rem;
+    }
+}
+/* ================================
+   ABOUT SECTION (SAME BACKGROUND)
+================================ */
+
+.about {
+    background: radial-gradient(
+            circle at top,
+            rgba(139, 92, 246, 0.15),
+            transparent 60%
+        ),
+        linear-gradient(180deg, #020617 0%, #02030f 100%);
+    padding: 110px 0;
+    color: #e5e7eb;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Container */
+.about .container {
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* Section title */
+.about .sectionTitle {
+    color: #8b5cf6;
+    letter-spacing: 2px;
+    font-weight: 600;
+    font-size: 14px;
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+/* Heading */
+.about h2 {
+    text-align: center;
+    font-size: 2.4rem;
+    margin-bottom: 60px;
+    color: #f9fafb;
+}
+
+/* ================================
+   ABOUT CONTENT LAYOUT
+================================ */
+
+.aboutContent {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 50px;
+    align-items: center;
+}
+
+/* ================================
+   LEFT TEXT
+================================ */
+
+.aboutText p {
+    color: #9ca3af;
+    line-height: 1.8;
+    margin-bottom: 20px;
+    font-size: 1rem;
+}
+
+.aboutText .btn {
+    margin-top: 10px;
+}
+
+/* ================================
+   RIGHT CARD (SAME AS SAAS CARDS)
+================================ */
+
+.aboutImage {
+    position: relative;
+    border-radius: 22px;
+    padding: 45px 30px;
+    background: linear-gradient(180deg, #020617, #02030f);
+    overflow: hidden;
+    text-align: center;
+    transition: all 0.45s ease;
+}
+
+/* Light neon outer edge */
+.aboutImage::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 22px;
+    padding: 1.2px;
+    background: linear-gradient(135deg, #8b5cf6, #3b82f6);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0.95;
+}
+
+/* Dark inner contour */
+.aboutImage::after {
+    content: "";
+    position: absolute;
+    inset: 2px;
+    border-radius: 20px;
+    background: linear-gradient(180deg, #020617, #02030f);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.03);
+    z-index: 0;
+}
+
+/* Keep content above borders */
+.aboutImage > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* Icon inside right card */
+.aboutImage i {
+    font-size: 4rem;
+    color: #8b5cf6;
+    text-shadow: 0 0 25px rgba(139, 92, 246, 0.9),
+        0 0 45px rgba(59, 130, 246, 0.5);
+    margin-bottom: 15px;
+}
+
+.aboutImage p {
+    color: #e5e7eb;
+    font-weight: 500;
+}
+
+/* Hover effect */
+.aboutImage:hover {
+    transform: translateY(-10px) scale(1.03);
+    box-shadow: 0 0 45px rgba(139, 92, 246, 0.3),
+        0 0 90px rgba(59, 130, 246, 0.2);
+}
+
+/* ================================
+   STATS (OPTIONAL MATCH)
+================================ */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 30px;
+    margin-top: 80px;
+}
+
+.statCard {
+    background: linear-gradient(180deg, #020617, #02030f);
+    border-radius: 18px;
+    padding: 30px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Same border style for stats */
+.statCard::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 18px;
+    padding: 1px;
+    background: linear-gradient(135deg, #8b5cf6, #3b82f6);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+}
+
+.statCard > * {
+    position: relative;
+    z-index: 1;
+}
+
+.statNumber {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #8b5cf6;
+}
+
+.statLabel {
+    color: #9ca3af;
+    margin-top: 5px;
+}
+
+/* ================================
+   RESPONSIVE
+================================ */
+
+@media (max-width: 900px) {
+    .aboutContent {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+}
+/* Founder section – same background as SAAS/About */
+.founder {
+    background: radial-gradient(
+            circle at top,
+            rgba(139, 92, 246, 0.15),
+            transparent 60%
+        ),
+        linear-gradient(180deg, #020617 0%, #02030f 100%);
+}
+/* Founder image – soft neon color glow like cards */
+.founderImage img {
+    border-radius: 12px;
+    box-shadow: 0 0 20px rgba(139, 92, 246, 0.35),
+        0 0 40px rgba(59, 130, 246, 0.25);
+}
+.founder-text p {
+    color: #ffffff;
+}
+
+/* ================================
+   TECHNOLOGY STACK SECTION
+================================ */
+
+.techStack {
+    background: radial-gradient(
+            circle at top,
+            rgba(139, 92, 246, 0.15),
+            transparent 60%
+        ),
+        linear-gradient(180deg, #020617 0%, #02030f 100%);
+    padding: 110px 0;
+    color: #e5e7eb;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Container */
+.techStack .container {
+    max-width: 1200px;
+    margin: auto;
+    text-align: center;
+}
+
+/* Section title */
+.techStack .sectionTitle {
+    color: #8b5cf6;
+    letter-spacing: 2px;
+    font-weight: 600;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+/* Heading */
+.techStack h2 {
+    font-size: 2.4rem;
+    margin-bottom: 15px;
+    color: #f9fafb;
+}
+
+.techStack p {
+    color: #9ca3af;
+    max-width: 700px;
+    margin: 0 auto 60px;
+    line-height: 1.7;
+}
+
+/* ================================
+   TECH GRID
+================================ */
+
+.techGrid {
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+    /* align-items: stretch; */
+    flex-wrap: nowrap;
+}
+
+/* ================================
+   TECH CARD (SAME AS SAAS)
+================================ */
+
+.techItem {
+    position: relative;
+    border-radius: 20px;
+    padding: 30px 20px;
+    background: linear-gradient(180deg, #020617, #02030f);
+    overflow: hidden;
+    transition: all 0.45s ease;
+}
+
+/* Light neon outer edge */
+.techItem::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 20px;
+    padding: 1.2px;
+    background: linear-gradient(135deg, #8b5cf6, #3b82f6);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0.95;
+}
+
+/* Dark inner contour */
+.techItem::after {
+    content: "";
+    position: absolute;
+    inset: 2px;
+    border-radius: 18px;
+    background: linear-gradient(180deg, #020617, #02030f);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.03);
+    z-index: 0;
+}
+
+/* Keep content above borders */
+.techItem > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* Hover */
+.techItem:hover {
+    transform: translateY(-10px) scale(1.05);
+    box-shadow: 0 0 40px rgba(139, 92, 246, 0.3),
+        0 0 80px rgba(59, 130, 246, 0.2);
+}
+
+/* ================================
+   ICON + TEXT
+================================ */
+
+.techIcon i {
+    font-size: 2.8rem;
+    color: #8b5cf6;
+    text-shadow: 0 0 20px rgba(139, 92, 246, 0.9),
+        0 0 40px rgba(59, 130, 246, 0.4);
+    margin-bottom: 12px;
+}
+
+.techItem h4 {
+    color: #f9fafb;
+    font-size: 1.1rem;
+    margin-top: 10px;
+}
+
+/* ================================
+   RESPONSIVE
+================================ */
+
+@media (max-width: 768px) {
+    .techStack {
+        padding: 80px 20px;
+    }
+}
+
+.founder h2 {
+    color: #ffffff;
+}

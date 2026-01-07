@@ -1,0 +1,32 @@
+.verify-page-wrapper {
+    width: 100%;
+    overflow-x: hidden;
+    background-color: #f8f9fa;
+}
+
+.verify-content-overlap {
+    position: relative;
+    z-index: 10;
+    margin-top: -100px;
+    padding-bottom: 60px;
+}
+
+.verify-card {
+    background: white;
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.btn-verify-gradient {
+    background: linear-gradient(90deg, #3b82f6 0%, #8b5cf6 100%);
+    border: none;
+    color: white;
+    transition: transform 0.2s;
+}
+
+.btn-verify-gradient:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(59, 130, 246, 0.4);
+}

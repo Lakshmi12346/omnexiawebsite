@@ -1,0 +1,129 @@
+/* ============================= */
+/* COMMON FOR VERIFY + DOWNLOAD */
+/* ============================= */
+
+.verify-page .hero {
+    background-color: #020617;
+}
+
+.certificate-pages {
+    min-height: 100vh;
+    background: radial-gradient(circle at top, #110b1f, #0b0b0f);
+    /* padding: 60px 15px; */
+}
+
+/* Glass container */
+.certificate-pages .form-container {
+    background: rgba(16, 16, 19, 0.85);
+    backdrop-filter: blur(12px);
+    border-radius: 18px;
+    padding: 35px;
+    /* box-shadow: 0 0 40px rgba(140, 90, 255, 0.35); */
+    box-shadow: 0 0 40px rgba(150, 90, 200, 0.25);
+    border: 2px solid rgba(255, 255, 255, 0.08);
+}
+
+.certificate-pages .form-section {
+    background-color: #0e0e0f;
+}
+
+/* Labels */
+.certificate-pages label {
+    color: #cacaccd3;
+    font-weight: 500;
+    /* margin-bottom: 6px; */
+    display: block;
+}
+
+/* Input fields */
+.certificate-pages input {
+    width: 100%;
+    padding: 14px 16px;
+    border-radius: 12px;
+    /* background: #111118; */
+    background: rgb(34, 34, 34);
+    /* border: 1px solid #2d2d3f; */
+    border: 1px solid #35353c;
+    color: #fff;
+    outline: none;
+    transition: 0.3s ease;
+}
+
+.certificate-pages input::placeholder {
+    /* color: #6f6f85; */
+    color: #4f4f51;
+}
+
+.certificate-pages input:focus {
+    border-color: #8f6bff;
+    box-shadow: 0 0 0 2px rgba(143, 107, 255, 0.25);
+}
+
+/* Button */
+
+.certificate-pages .btn.btn-primary {
+    background-color: #0b0b0d; /* dark button */
+    color: #ffffff;
+
+    padding: 12px 40px;
+    border-radius: 999px;
+
+    border: 1px solid rgba(160, 150, 255, 0.55); /* soft lavender border */
+
+    font-size: 15px;
+    font-weight: 500;
+
+    /* very soft glow like image */
+    box-shadow: 0 2px 6px rgba(160, 150, 255, 0.25),
+        /* bottom */ 0 -1px 4px rgba(160, 150, 255, 0.18),
+        /* top */ 0.5px 0 3px rgba(160, 150, 255, 0.18),
+        /* right */ -0.5px 0 3px rgba(160, 150, 255, 0.18); /* left */
+
+    outline: none;
+    cursor: pointer;
+}
+
+/* Keep hover visually SAME */
+.certificate-pages .btn.btn-primary:hover {
+    background-color: #0b0b0d;
+}
+
+/* .certificate-pages .btn-primary {
+  background: linear-gradient(135deg, #8f6bff, #6b4dff);
+  background: rgb(34, 34, 34);
+  border: none;
+  padding: 14px 40px;
+  border-radius: 30px;
+  color: #beb7b7;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  
+}
+
+.certificate-pages .btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(143, 107, 255, 0.45);
+}
+
+.certificate-pages .btn-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+} */
+
+/* Error message */
+.certificate-pages .error,
+.certificate-pages div[style*="color: red"] {
+    color: #ff6b6b !important;
+    font-weight: 500;
+}
+
+/* Success box */
+.certificate-pages .success-box {
+    background: rgba(40, 167, 69, 0.12);
+    border: 1px solid #28a745;
+    border-radius: 10px;
+    padding: 15px;
+    color: #2ecc71;
+}
