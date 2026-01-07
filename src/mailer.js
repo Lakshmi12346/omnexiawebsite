@@ -1,18 +1,38 @@
-const nodemailer = require('nodemailer')
-const { SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS, FROM_EMAIL } = process.env
+import nodemailer from "nodemailer";
 
-const transporter = nodemailer.createTransport({
-  host: SMTP_HOST,
-  port: SMTP_PORT ? Number(SMTP_PORT) : 587,
-  auth: {
-    user: SMTP_USER,
-    pass: SMTP_PASS,
+let transporter = null;
+
+function createTransporter() {
+  const { SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS } = process.env;
+
+  if (!SMTP_HOST || !SMTP_USER || !SMTP_PASS) {
+    throw new Error("SMTP not configured");
   }
-})
 
-async function sendMail(opts) {
-  const message = Object.assign({ from: FROM_EMAIL }, opts)
-  return transporter.sendMail(message)
+  return nodemailer.createTransport({
+    host: SMTP_HOST,
+    port: Number(SMTP_PORT || 587),
+    secure: false, // STARTTLS
+    auth: {
+      user: SMTP_USER,
+      pass: SMTP_PASS,
+    },
+    tls: {
+      rejectUnauthorized: false, // ✅ REQUIRED on Windows
+    },
+  });
 }
 
-module.exports = { sendMail }
+export async function sendMail({ to, subject, text, html, from }) {
+  if (!transporter) {
+    transporter = createTransporter();
+  }
+
+  return transporter.sendMail({
+    from: from || `"Omnexia Technology" <${process.env.SMTP_USER}>`,
+    to,
+    subject,
+    text,
+    html,
+  });
+}

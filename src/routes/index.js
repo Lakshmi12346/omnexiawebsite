@@ -1,12 +1,23 @@
-const express = require('express')
-const router = express.Router()
+import express from "express";
+import adminCertificateRoutes from "./adminCertificate.js";
+import contactRoutes from "./contact.js";
+import applyRoutes from "./apply.js";
+import statusRoutes from "./status.js";
+import verifyRoutes from "./verify.js";
+import authRoutes from "./auth.js";
+import hrRoutes from "./hr.js";
+import jobsRoutes from "./jobs.js";
 
-router.use('/jobs', require('./jobs'))
-router.use('/contact', require('./contact'))
-router.use('/apply', require('./apply'))
-router.use('/status', require('./status'))
-router.use('/verify', require('./verify'))
-router.use('/', require('./auth'))
-router.use('/hr', require('./hr'))
+const router = express.Router();
 
-module.exports = router
+router.use("/jobs", jobsRoutes);
+router.use("/contact", contactRoutes);
+router.use("/apply", applyRoutes);
+router.use("/status", statusRoutes);
+router.use("/verify", verifyRoutes);
+router.use("/", authRoutes);
+router.use("/hr", hrRoutes);
+router.use("/certificate", adminCertificateRoutes);
+
+
+export default router;

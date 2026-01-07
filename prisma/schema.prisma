@@ -3,73 +3,96 @@ generator client {
 }
 
 datasource db {
-  provider = "postgresql"
-  url      = env("DATABASE_URL")
+  provider = "sqlite"
+  url      = "file:./dev.db"
 }
 
 model JobOpening {
-  id           Int     @id @default(autoincrement())
+  id           Int      @id @default(autoincrement())
   title        String
   positionType String
   department   String
   description  String
   requirements String
-  location     String  @default("Remote")
-  isActive     Boolean @default(true)
+  location     String   @default("Remote")
+  isActive     Boolean  @default(true)
   createdDate  DateTime @default(now())
+
+  // Relation: one JobOpening has many JobApplications
+  jobApplications JobApplication[]
 }
 
 // Users for admin / HR access
 model User {
-  id          Int     @id @default(autoincrement())
-  username    String  @unique
+  id          Int      @id @default(autoincrement())
+  username    String   @unique
   password    String
-  isStaff     Boolean @default(false)
-  isSuperuser Boolean @default(false)
+  isStaff     Boolean  @default(false)
+  isSuperuser Boolean  @default(false)
   createdAt   DateTime @default(now())
 }
 
 model JobApplication {
-  id                Int      @id @default(autoincrement())
-  uniqueId          String   @unique
-  firstName         String
-  lastName          String
-  email             String
-  phone             String
-  education         String
-  institution       String
-  currentYear       String
-  major             String
-  linkedinUrl       String?
-  githubUrl         String?
-  portfolioUrl      String?
-  jobOpeningId      Int?
-  jobOpening        JobOpening? @relation(fields: [jobOpeningId], references: [id])
-  coverLetter       String
-  resume            String
-  skills            String?
-  status            String   @default("submitted")
-  appliedDate       DateTime @default(now())
-  certificateIssued Boolean  @default(false)
+  id                   Int         @id @default(autoincrement())
+  uniqueId             String      @unique
+  firstName            String
+  lastName             String
+  email                String
+  phone                String
+  education            String
+  institution          String
+  major                String?
+  currentYear          String?
+  linkedinUrl          String?
+  githubUrl            String?
+  portfolioUrl         String?
+  positionType         String?
+  jobOpeningId         Int?
+  jobOpening           JobOpening? @relation(fields: [jobOpeningId], references: [id])
+  coverLetter          String
+  resume               String
+  skills               String?
+  status               String      @default("submitted")
+  appliedDate          DateTime    @default(now())
+  certificateIssued    Boolean     @default(false)
   certificateIssueDate DateTime?
-  internshipDuration String?
-  performanceScore   Float?
-  skillsLearned      String?
-  projectsCompleted  String?
+  internshipDuration   String?
+  performanceScore     Float?
+  skillsLearned        String?
+  projectsCompleted    String?
+
+  certificate Certificate?
+}
+
+model Certificate {
+  id              Int      @id @default(autoincrement())
+  certificateId   String   @unique
+  candidateName   String
+  email           String
+  courseName      String
+  duration        String
+  startDate       DateTime
+  endDate         DateTime
+  downloaded      Boolean  @default(false)
+  downloadedAt    DateTime?
+  applicationId   Int      @unique
+  application     JobApplication @relation(fields: [applicationId], references: [id])
+  createdAt       DateTime @default(now())
 }
 
 
 model ContactSubmission {
-  id               Int      @id @default(autoincrement())
-  fullName         String
-  email            String
-  phone            String?
-  company          String?
+  id                Int      @id @default(autoincrement())
+  fullName          String
+  email             String
+  phone             String?
+  company           String?
   serviceInterested String
-  projectBudget    String
-  projectTimeline  String
-  projectDetails   String
-  createdAt        DateTime @default(now())
+  projectBudget     String
+  projectTimeline   String
+  projectDetails    String
+  adminEmail        String?
+  createdAt         DateTime @default(now())
 }
 
 model ApplicationCounter {

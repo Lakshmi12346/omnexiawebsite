@@ -1,85 +1,118 @@
-const express = require('express')
-const router = express.Router()
-const multer = require('multer')
-const path = require('path')
-const fs = require('fs')
-const prisma = require('../prisma')
-const { sendMail } = require('../mailer')
+import express from "express";
+import multer from "multer";
+import path from "path";
+import prisma from "../prisma.js";
+import { sendMail } from "../mailer.js";
+const router = express.Router();
 
-const uploadDir = path.join(process.cwd(), 'media', 'resumes')
-if (!fs.existsSync(uploadDir)) fs.mkdirSync(uploadDir, { recursive: true })
-
+/* ================= MULTER CONFIG ================= */
 const storage = multer.diskStorage({
-  destination: (req, file, cb) => cb(null, uploadDir),
+  destination: (req, file, cb) => {
+    cb(null, "media/resumes");
+  },
   filename: (req, file, cb) => {
-    const ext = path.extname(file.originalname)
-    const base = path.basename(file.originalname, ext).replace(/[^a-z0-9_-]/ig, '')
-    const fname = `${Date.now()}-${base}${ext}`
-    cb(null, fname)
-  }
-})
+    const uniqueName = Date.now() + "-" + file.originalname;
+    cb(null, uniqueName);
+  },
+});
 
-function fileFilter(req, file, cb) {
-  const allowed = ['.pdf', '.docx']
-  const ext = path.extname(file.originalname).toLowerCase()
-  if (!allowed.includes(ext)) return cb(new Error('Only PDF and DOCX allowed'))
-  cb(null, true)
+const upload = multer({ storage });
+
+/* ================= ID GENERATOR ================= */
+async function generateApplicationId() {
+  const today = new Date().toISOString().slice(0, 10).replace(/-/g, "");
+
+  let counter = await prisma.applicationCounter.findUnique({
+    where: { dateStr: today },
+  });
+
+  if (!counter) {
+    counter = await prisma.applicationCounter.create({
+      data: { dateStr: today, counter: 1 },
+    });
+  } else {
+    counter = await prisma.applicationCounter.update({
+      where: { dateStr: today },
+      data: { counter: counter.counter + 1 },
+    });
+  }
+
+  return `OMNCT${today}${String(counter.counter).padStart(3, "0")}`;
 }
 
-const upload = multer({ storage, fileFilter, limits: { fileSize: 5 * 1024 * 1024 } })
-
-// POST /api/apply
-router.post('/', upload.single('resume'), async (req, res, next) => {
+/* ================= APPLY ROUTE ================= */
+router.post("/", upload.single("resume"), async (req, res) => {
   try {
-    const body = req.body
-    const required = ['firstName', 'lastName', 'email', 'phone', 'education', 'institution', 'currentYear', 'major', 'coverLetter']
-    for (const k of required) if (!body[k]) return res.status(400).json({ error: `${k} is required` })
-    if (!req.file) return res.status(400).json({ error: 'Resume file is required (pdf/docx)' })
+    console.log("BODY:", req.body);
+    console.log("FILE:", req.file);
 
-    // Get today's dateStr like DDMMYY
-    const d = new Date()
-    const dateStr = String(d.getDate()).padStart(2, '0') + String(d.getMonth() + 1).padStart(2, '0') + String(d.getFullYear()).slice(-2)
+    const {
+      firstName,
+      lastName,
+      email,
+      phone,
+      education,
+      institution,
+      currentYear,
+      major,
+      coverLetter,
+      skills,
+      positionType,
+      jobOpeningId,
+    } = req.body;
 
-    // Upsert counter for this date and increment
-    const counterRecord = await prisma.applicationCounter.upsert({
-      where: { dateStr },
-      update: { counter: { increment: 1 } },
-      create: { dateStr, counter: 1 }
-    })
+    if (!firstName || !lastName || !email || !education || !coverLetter) {
+      return res.status(400).json({ error: "Missing required fields" });
+    }
 
-    const serial = String(counterRecord.counter).padStart(3, '0')
-    const uniqueId = `OMNT${dateStr}${serial}`
+    const uniqueId = await generateApplicationId();
 
-    const application = await prisma.jobApplication.create({ data: {
-      uniqueId,
-      firstName: body.firstName,
-      lastName: body.lastName,
-      email: body.email,
-      phone: body.phone,
-      education: body.education,
-      institution: body.institution,
-      currentYear: body.currentYear,
-      major: body.major,
-      linkedinUrl: body.linkedinUrl || null,
-      githubUrl: body.githubUrl || null,
-      portfolioUrl: body.portfolioUrl || null,
-      jobOpeningId: body.jobOpeningId ? Number(body.jobOpeningId) : null,
-      coverLetter: body.coverLetter,
-      resume: `/media/resumes/${req.file.filename}`,
-      skills: body.skills || null
-    }})
+    await prisma.jobApplication.create({
+      data: {
+        uniqueId,
+        firstName,
+        lastName,
+        email,
+        phone,
+        education,
+        institution,
+        currentYear,
+        major,
+        coverLetter,
+        skills,
+        positionType,
+        resume: req.file?.filename,
+        jobOpeningId: jobOpeningId ? Number(jobOpeningId) : null,
+      },
+    });
+    await sendMail({
+      to: email,
+      subject: "Application Received – Omnexia Technology",
+      html: `
+        <p>Dear ${firstName},</p>
 
-    // Send confirmation email to applicant
-    const subject = `Application Submitted - ${application.uniqueId}`
-    const text = `Hi ${application.firstName},\n\nThank you for applying. Your application ID is ${application.uniqueId}.\n\nBest,\nOmnexia Team`
-    sendMail({ to: application.email, subject, text }).catch(console.error)
+        <p>Thank you for applying to <strong>Omnexia Technology</strong>.</p>
 
-    // Notify admin
-    const adminMsg = `New application ${application.uniqueId} by ${application.firstName} ${application.lastName}`
-    sendMail({ to: process.env.FROM_EMAIL, subject: `New Application ${application.uniqueId}`, text: adminMsg }).catch(console.error)
+        <p>We have successfully received your application.</p>
 
-    res.status(201).json({ uniqueId: application.uniqueId })
-  } catch (err) { next(err) }
-})
+        <p><strong>Application ID:</strong> ${uniqueId}</p>
 
-module.exports = router
+        <p>Please keep this ID for future reference.</p>
+
+        <p>Regards,<br/>
+        Omnexia Technology<br/>
+        HR Team</p>
+      `,
+    });
+
+    res.status(201).json({
+      message: "Application submitted successfully",
+      unique_id: uniqueId,
+    });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: "Internal server error" });
+  }
+});
+
+export default router;

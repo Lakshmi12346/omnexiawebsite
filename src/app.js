@@ -1,34 +1,71 @@
-const express = require('express')
-const cors = require('cors')
-const session = require('express-session')
-const PGStore = require('connect-pg-simple')(session)
-const routes = require('./routes')
-require('dotenv').config()
+import express from "express";
+import cors from "cors";
+import session from "express-session";
+import pgSimple from "connect-pg-simple";
+import sqlite3 from "connect-sqlite3";
+import routes from "./routes/index.js";
 
-const app = express()
+const app = express();
 
-app.use(express.json())
-app.use(express.urlencoded({ extended: true }))
+// body parsers
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
 
-app.use(cors({ origin: process.env.FRONTEND_URL || 'http://127.0.0.1:5173', credentials: true }))
+// CORS
+app.use(
+  cors({
+    origin: (origin, callback) => {
+      const defaultOrigin =
+        process.env.FRONTEND_URL || "http://127.0.0.1:5173";
+      const allowed = [defaultOrigin, "http://localhost:5173"];
 
-app.use(session({
-  store: new PGStore({ conString: process.env.DATABASE_URL }),
-  secret: process.env.SESSION_SECRET || 'change-this-secret',
-  resave: false,
-  saveUninitialized: false,
-  cookie: { secure: process.env.NODE_ENV === 'production', sameSite: 'lax' }
-}))
+      if (!origin) return callback(null, true);
+      if (allowed.includes(origin)) return callback(null, true);
 
-app.use('/api', routes)
+      return callback(new Error("CORS not allowed"));
+    },
+    credentials: true,
+  })
+);
 
-// static resumes serving (same structure as Django 'media/resumes')
-app.use('/media/resumes', express.static('media/resumes'))
+// session store
+const PGStore = pgSimple(session);
+const SQLiteStore = sqlite3(session);
+
+const sessionStore = process.env.DATABASE_URL
+  ? new PGStore({ conString: process.env.DATABASE_URL })
+  : new SQLiteStore({ db: "sessions.sqlite", dir: "./data" });
+
+app.use(
+  session({
+    store: sessionStore,
+    secret: process.env.SESSION_SECRET || "change-this-secret",
+    resave: false,
+    saveUninitialized: false,
+    cookie: {
+      secure: process.env.NODE_ENV === "production",
+      sameSite: "lax",
+    },
+  })
+);
+
+// API logging + routes
+app.use(
+  "/api",
+  (req, res, next) => {
+    console.log(new Date().toISOString(), req.method, req.originalUrl);
+    next();
+  },
+  routes
+);
+
+// static files
+app.use("/media/resumes", express.static("media/resumes"));
 
 // error handler
 app.use((err, req, res, next) => {
-  console.error(err)
-  res.status(500).json({ error: err.message || 'Server error' })
-})
+  console.error(err);
+  res.status(500).json({ error: err.message || "Server error" });
+});
 
-module.exports = app
+export default app; // ✅ REQUIRED

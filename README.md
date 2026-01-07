@@ -17,6 +17,22 @@ This folder contains an Express.js scaffold intended to replace the current Djan
 5. npm run seed
 6. npm run dev
 
+### Gmail / SMTP setup 🔧
+- To receive admin copies of contact submissions in your Gmail inbox, set the following in your local `.env` (do NOT commit):
+
+  - `SMTP_HOST=smtp.gmail.com`
+  - `SMTP_PORT=587`
+  - `SMTP_USER=omnexiatechnology@gmail.com`
+  - `SMTP_PASS=<your-app-password>`  (use a Gmail App Password — see below)
+  - `ADMIN_EMAIL=omnexiatechnology@gmail.com`
+
+- Important security notes:
+  - **Do not** check your real SMTP password into Git.
+  - For Gmail, enable 2‑factor auth and create an App Password to use as `SMTP_PASS`.
+  - The server will send a thank-you email to the form submitter and an admin copy to `ADMIN_EMAIL`.
+
+Note: the project no longer falls back to an Ethereal test account — SMTP must be configured for the server to send emails. For local development, you can set `MAIL_ALLOW_NOOP=true` in your `.env` to skip sending emails while still saving submissions to the database. Tests stub the mailer to avoid sending real messages during automated runs.
+
 ## Tests
 - Run `npm test` to execute basic API smoke tests (requires `npm install` first).
 ## Notes on migrating data from Django

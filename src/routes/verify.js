@@ -1,19 +1,77 @@
-const express = require('express')
-const router = express.Router()
-const prisma = require('../prisma')
+import express from "express";
+import prisma from "../prisma.js";
+import path from "path";
 
-// POST /api/verify
-router.post('/', async (req, res, next) => {
-  try {
-    const unique = (req.body.unique_id || '').trim().toUpperCase()
-    if (!unique) return res.status(400).json({ error: 'unique_id required' })
+const router = express.Router();
 
-    const app = await prisma.jobApplication.findUnique({ where: { uniqueId: unique } })
-    if (!app) return res.status(404).json({ error: 'Invalid Unique ID' })
-    if (!app.certificateIssued) return res.status(404).json({ error: 'Certificate not issued yet' })
+// Download certificate
+router.post("/download", async (req, res) => {
+  const { applicationId, email } = req.body;
 
-    res.json({ uniqueId: app.uniqueId, fullName: `${app.firstName} ${app.lastName}`, certificate_issue_date: app.certificateIssueDate, internship_duration: app.internshipDuration, performance_score: app.performanceScore, skills_learned: app.skillsLearned, projects_completed: app.projectsCompleted })
-  } catch (err) { next(err) }
-})
+  const application = await prisma.jobApplication.findFirst({
+    where: {
+      uniqueId: applicationId,
+      email,
+    },
+    include: {
+      certificate: true,
+    },
+  });
 
-module.exports = router
+  if (!application || !application.certificate) {
+    return res.status(404).json({ error: "Certificate not available" });
+  }
+
+  if (application.certificate.downloaded) {
+    return res.status(403).json({
+      error:
+        "You already downloaded a certificate. Please contact admin@omnexia.com or hr@omnexia.com",
+    });
+  }
+
+  await prisma.certificate.update({
+    where: { id: application.certificate.id },
+    data: {
+      downloaded: true,
+      downloadedAt: new Date(),
+    },
+  });
+
+  const filePath = path.join(
+    process.cwd(),
+    "media",
+    "certificates",
+    `${application.certificate.certificateId}.pdf`
+  );
+
+  res.download(filePath);
+});
+
+// Verify certificate (public)
+router.get("/:certificateId", async (req, res) => {
+  const { certificateId } = req.params;
+
+  const cert = await prisma.certificate.findUnique({
+    where: { certificateId },
+    include: {
+      application: true,
+    },
+  });
+
+  if (!cert) {
+    return res.status(404).json({ valid: false });
+  }
+
+  res.json({
+    valid: true,
+    candidateName: cert.candidateName,
+    courseName: cert.courseName,
+    duration: cert.duration,
+    startDate: cert.startDate,
+    endDate: cert.endDate,
+    skillsLearned: cert.application.skillsLearned,
+    projectsCompleted: cert.application.projectsCompleted,
+  });
+});
+
+export default router;

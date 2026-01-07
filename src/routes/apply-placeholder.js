@@ -2,5 +2,4 @@
 
 // Note: We'll use multer for file uploads and store resumes under `media/resumes/`.
 // Path: POST /api/apply -> validate form, save resume path, create JobApplication record, send confirmation email.
-
-module.exports = {}
+export default {};

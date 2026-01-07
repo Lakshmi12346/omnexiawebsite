@@ -1,6 +1,7 @@
-const express = require('express')
-const router = express.Router()
-const prisma = require('../prisma')
+import express from "express";
+import prisma from "../prisma.js";
+
+const router = express.Router();
 
 function ensureAdmin(req, res, next) {
   if (req.session && req.session.user && req.session.user.isStaff) return next()
@@ -53,4 +54,40 @@ router.put('/applications/:id/', ensureAdmin, async (req, res, next) => {
   } catch (err) { next(err) }
 })
 
-module.exports = router
+router.post("/issue-certificate", async (req, res) => {
+  const {
+    applicationId,
+    courseName,
+    duration,
+    startDate,
+    endDate,
+  } = req.body;
+
+  const application = await prisma.jobApplication.findUnique({
+    where: { id: applicationId },
+  });
+
+  if (!application) {
+    return res.status(404).json({ error: "Application not found" });
+  }
+
+  const certificateId = application.uniqueId;
+
+  const certificate = await prisma.certificate.create({
+    data: {
+      certificateId,
+      candidateName: `${application.firstName} ${application.lastName}`,
+      email: application.email,
+      courseName,
+      duration,
+      startDate: new Date(startDate),
+      endDate: new Date(endDate),
+      applicationId: application.id,
+    },
+  });
+
+  res.json({ success: true, certificate });
+});
+
+
+export default router;

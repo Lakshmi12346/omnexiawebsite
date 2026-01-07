@@ -1,18 +1,32 @@
-const express = require('express')
-const router = express.Router()
-const prisma = require('../prisma')
+import express from "express";
+import prisma from "../prisma.js";
 
-// POST /api/status
-router.post('/', async (req, res, next) => {
-  try {
-    const unique = (req.body.unique_id || '').trim().toUpperCase()
-    if (!unique) return res.status(400).json({ error: 'unique_id required' })
+const router = express.Router();
 
-    const app = await prisma.jobApplication.findUnique({ where: { uniqueId: unique } })
-    if (!app) return res.status(404).json({ error: 'Invalid Unique ID' })
+router.post("/", async (req, res) => {
+  const { applicationId, email } = req.body;
 
-    res.json({ uniqueId: app.uniqueId, status: app.status })
-  } catch (err) { next(err) }
-})
+  const application = await prisma.jobApplication.findFirst({
+    where: {
+      uniqueId: applicationId,
+      email,
+    },
+    include: {
+      jobOpening: true,
+    },
+  });
 
-module.exports = router
+  if (!application) {
+    return res.status(404).json({ error: "Application not found" });
+  }
+
+  res.json({
+    name: `${application.firstName} ${application.lastName}`,
+    position: application.jobOpening?.title || "Internship",
+    status: application.status,
+    appliedDate: application.appliedDate,
+    certificateIssued: application.certificateIssued,
+  });
+});
+
+export default router;

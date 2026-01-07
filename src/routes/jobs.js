@@ -1,6 +1,7 @@
-const express = require('express')
-const router = express.Router()
-const prisma = require('../prisma')
+import express from "express";
+import prisma from "../prisma.js";
+
+const router = express.Router();
 
 // GET /api/jobs
 router.get('/', async (req, res, next) => {
@@ -20,4 +21,4 @@ router.get('/:id', async (req, res, next) => {
   } catch (err) { next(err) }
 })
 
-module.exports = router
+export default router;
